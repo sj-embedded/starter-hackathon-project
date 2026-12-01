@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import numpy as np
 
 from .simulator import simulate_detector
 from .calibration import fit_pixel_calibration, evaluate_recovery
@@ -22,10 +21,10 @@ def main() -> None:
     )
     metrics["pixels_calibrated"] = int(gains.size)
     metrics["mean_absolute_gain_fit_error"] = float(
-        np.mean(np.abs(gains - 1.0 / run.true_gain))
+        __import__("numpy").mean(__import__("numpy").abs(gains - run.true_gain))
     )
     metrics["mean_absolute_offset_fit_error_kev"] = float(
-        np.mean(np.abs(offsets + run.true_offset / run.true_gain))
+        __import__("numpy").mean(__import__("numpy").abs(offsets - run.true_offset))
     )
     metrics["validation_passed"] = bool(
         metrics["mae_after_kev"] < metrics["mae_before_kev"]
